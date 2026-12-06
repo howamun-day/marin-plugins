@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "title": "Discord Application ID",
+      "description": "Discord Developer Portal (https://discord.com/developers/applications) で作成したアプリケーションの Application ID。アクティビティ名にはアプリケーション名が表示されます。"
+    },
+    "show_service": {
+      "type": "boolean",
+      "title": "放送局名を表示",
+      "default": true
+    },
+    "show_episode": {
+      "type": "boolean",
+      "title": "話数を表示",
+      "description": "作品名の後ろに #<話数> を付けます。",
+      "default": true
+    },
+    "show_subtitle": {
+      "type": "boolean",
+      "title": "サブタイトルを表示",
+      "default": true
+    },
+    "show_timestamps": {
+      "type": "boolean",
+      "title": "経過・残り時間を表示",
+      "description": "番組の開始・終了時刻、またはファイルの再生位置から計算します。一時停止中は表示しません。",
+      "default": true
+    },
+    "show_when_paused": {
+      "type": "boolean",
+      "title": "一時停止中も表示",
+      "description": "オフにすると一時停止中はアクティビティを消去します。",
+      "default": true
+    },
+    "show_file_playback": {
+      "type": "boolean",
+      "title": "ファイル・録画の再生中も表示",
+      "description": "オフにするとライブ視聴中のみ表示します。",
+      "default": true
+    },
+    "show_next_program": {
+      "type": "boolean",
+      "title": "次の番組を表示",
+      "default": false
+    },
+    "privacy_mode": {
+      "type": "boolean",
+      "title": "プライバシーモード",
+      "description": "番組名・作品名・サブタイトル・次の番組を表示せず「テレビ視聴中」と表示します。",
+      "default": false
+    },
+    "large_image_key": {
+      "type": "string",
+      "title": "大きい画像のキー",
+      "description": "Developer Portal の Rich Presence → Art Assets に登録したアセット名、または画像 URL。空欄で画像なし。",
+      "default": "marin"
+    },
+    "large_image_text": {
+      "type": "string",
+      "title": "大きい画像のツールチップ",
+      "default": "marin"
+    }
+  }
+}
