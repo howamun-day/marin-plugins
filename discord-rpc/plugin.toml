@@ -1,0 +1,32 @@
+api_version = 1
+id = "day.howamun.discord-rpc"
+name = "Discord Rich Presence"
+version = "0.1.0"
+app_min_version = "0.1.0"
+description = "視聴中の番組情報を Discord のアクティビティに表示します"
+author = "howamun-day"
+license = "MIT"
+repository = "https://github.com/howamun-day/marin-plugins"
+entry = "main.ts"
+settings_schema = "settings.schema.json"
+
+[permissions]
+ipc = ["discord-ipc"]
+program = true
+notify = true
+
+[[extension]]
+id = "presence"
+world = "hook"
+label = "Discord 視聴状態同期"
+events = ["program-changed", "enrichment-changed", "playback-changed", "recording-started", "recording-finished", "tick"]
+
+[[extension]]
+id = "status"
+world = "panel"
+label = "Discord RPC ステータス"
+
+[[extension]]
+id = "reconnect"
+world = "command"
+label = "Discord RPC 再接続"

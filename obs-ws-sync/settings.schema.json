@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "url": {
+      "type": "string",
+      "title": "OBS WebSocket URL",
+      "description": "OBS の「ツール → WebSocket サーバー設定」のアドレス。接続できるのは ws://127.0.0.1:4455 と ws://localhost:4455 のみです。",
+      "default": "ws://127.0.0.1:4455"
+    },
+    "password": {
+      "type": "string",
+      "format": "password",
+      "title": "パスワード",
+      "description": "OBS WebSocket v5 の認証パスワード。OBS 側で認証を無効にしている場合は空欄。"
+    },
+    "main_scene": {
+      "type": "string",
+      "title": "本編シーン",
+      "description": "番組本編・ライブ視聴中に切り替えるシーン名。",
+      "default": "本編"
+    },
+    "cm_scene": {
+      "type": "string",
+      "title": "CM シーン",
+      "description": "CM チャプターの間に切り替えるシーン名。",
+      "default": "CM"
+    },
+    "paused_scene": {
+      "type": "string",
+      "title": "一時停止シーン",
+      "description": "一時停止中に切り替えるシーン名。空欄の場合は一時停止しても切り替えません。",
+      "default": ""
+    },
+    "auto_switch": {
+      "type": "boolean",
+      "title": "自動切替",
+      "description": "オフにするとパネルのボタンによる手動切替のみ行います。",
+      "default": true
+    }
+  }
+}

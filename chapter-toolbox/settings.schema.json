@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "skip_seconds": {
+      "type": "integer",
+      "title": "OP/ED スキップ秒数",
+      "minimum": 5,
+      "maximum": 300,
+      "default": 85
+    },
+    "default_kind": {
+      "type": "string",
+      "title": "マーカー追加時の種類",
+      "enum": ["main", "commercial", "marker"],
+      "enumNames": ["本編", "CM", "マーカー"],
+      "default": "marker"
+    },
+    "hud_corner": {
+      "type": "string",
+      "title": "現在のチャプター表示位置",
+      "enum": ["top-left", "top-right", "bottom-left", "bottom-right"],
+      "enumNames": ["左上", "右上", "左下", "右下"],
+      "default": "bottom-left"
+    }
+  }
+}

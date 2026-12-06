@@ -1,0 +1,32 @@
+api_version = 1
+id = "day.howamun.obs-ws-sync"
+name = "OBS WebSocket シーン連動"
+version = "0.1.0"
+app_min_version = "0.1.0"
+description = "番組状態やCMチャプターに応じて OBS Studio のシーンを自動切替します"
+author = "howamun-day"
+license = "MIT"
+repository = "https://github.com/howamun-day/marin-plugins"
+entry = "main.ts"
+settings_schema = "settings.schema.json"
+
+[permissions]
+hosts = ["localhost:4455", "127.0.0.1:4455"]
+program = true
+notify = true
+
+[[extension]]
+id = "sync"
+world = "hook"
+label = "OBS シーン自動切替"
+events = ["program-changed", "chapter-changed", "playback-changed", "tick"]
+
+[[extension]]
+id = "status"
+world = "panel"
+label = "OBS 接続ステータス"
+
+[[extension]]
+id = "reconnect"
+world = "command"
+label = "OBS WebSocket 再接続"
