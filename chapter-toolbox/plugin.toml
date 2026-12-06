@@ -1,0 +1,59 @@
+id = "day.howamun.chapter-toolbox"
+name = "チャプターツール"
+version = "0.1.0"
+app_min_version = "0.1.0"
+description = "手動チャプターの追加・一覧ジャンプ・OP/EDスキップ・OGM書き出しを行います"
+author = "howamun-day"
+license = "MIT"
+repository = "https://github.com/howamun-day/marin-plugins"
+entry = "main.ts"
+settings_schema = "settings.schema.json"
+
+[permissions]
+storage = true
+program = true
+control = true
+notify = true
+export = true
+
+[[extension]]
+id = "markers"
+world = "chapter"
+label = "手動チャプター読込"
+description = "保存した手動チャプターをシークバーに表示します"
+
+[[extension]]
+id = "panel"
+world = "panel"
+label = "チャプター一覧パネル"
+description = "チャプター一覧からのジャンプ、名前付きマーカー追加、OGM 書き出しを行います"
+
+[[extension]]
+id = "hud"
+world = "overlay"
+label = "現在のチャプター表示"
+description = "再生位置のチャプター名を画面の隅に表示します"
+
+[[extension]]
+id = "skip-op"
+world = "command"
+label = "OP/ED スキップ"
+description = "設定した秒数だけ先へシークします（初期値 85 秒）"
+
+[[extension]]
+id = "add-marker"
+world = "command"
+label = "現在位置にマーカー追加"
+description = "現在の再生位置に既定の種類でチャプターを追加します"
+
+[[extension]]
+id = "mark-cm-start"
+world = "command"
+label = "CM 開始をマーク"
+description = "現在の再生位置に CM 区間の開始チャプターを追加します"
+
+[[extension]]
+id = "mark-cm-end"
+world = "command"
+label = "CM 終了をマーク"
+description = "現在の再生位置に本編再開のチャプターを追加します"

@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "webhook_url": {
+      "type": "string",
+      "format": "password",
+      "title": "Webhook URL",
+      "description": "Discord Webhook URL または互換エンドポイント"
+    },
+    "mode": {
+      "type": "string",
+      "title": "送信形式",
+      "enum": ["discord", "generic-json"],
+      "enumNames": ["Discord Webhook (multipart画像添付)", "汎用 JSON Webhook"],
+      "default": "discord"
+    },
+    "username": {
+      "type": "string",
+      "title": "投稿者名",
+      "description": "Discord の表示名、または汎用 JSON の username フィールド",
+      "default": "marin"
+    },
+    "message_template": {
+      "type": "string",
+      "format": "textarea",
+      "title": "本文テンプレート",
+      "description": "使用できる置換: {work} {episode} {subtitle} {program} {service} {broadcastTime} {tags} {filename}",
+      "default": "{work} {episode} {subtitle}\n{service}"
+    },
+    "include_tags": {
+      "type": "boolean",
+      "title": "タグをハッシュタグとして末尾に付ける",
+      "default": true
+    },
+    "notify_recording_finished": {
+      "type": "boolean",
+      "title": "録画完了を通知する",
+      "default": true
+    },
+    "notify_capture_saved": {
+      "type": "boolean",
+      "title": "キャプチャ保存をテキストのみで通知する",
+      "description": "画像付きで送る場合は「Webhook へキャプチャ送信」を有効にし、こちらはオフのままにします",
+      "default": false
+    },
+    "allowed_services": {
+      "type": "array",
+      "title": "対象放送局フィルタ（空で全放送局）",
+      "description": "放送局名を完全一致（全角/半角・空白の差は無視）で指定します",
+      "items": { "type": "string" }
+    }
+  }
+}
