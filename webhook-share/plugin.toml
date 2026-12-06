@@ -1,0 +1,36 @@
+id = "day.howamun.webhook-share"
+name = "Webhook 共有"
+version = "0.1.0"
+app_min_version = "0.1.0"
+description = "キャプチャ画像や録画完了通知を Discord Webhook 等へ送信します"
+author = "howamun-day"
+license = "MIT"
+repository = "https://github.com/howamun-day/marin-plugins"
+entry = "main.ts"
+settings_schema = "settings.schema.json"
+
+[permissions]
+hosts = ["discord.com", "discordapp.com", "localhost", "127.0.0.1"]
+capture = true
+program = true
+clipboard = true
+notify = true
+
+[[extension]]
+id = "send-capture"
+world = "sink"
+label = "Webhook へキャプチャ送信"
+description = "保存したキャプチャ画像を番組情報付きで Webhook に送信します"
+
+[[extension]]
+id = "notify-events"
+world = "hook"
+label = "録画完了を Webhook 通知"
+description = "録画完了（設定でキャプチャ保存も）をテキストで Webhook に通知します"
+events = ["recording-finished", "capture-saved"]
+
+[[extension]]
+id = "copy-post"
+world = "command"
+label = "視聴番組テキストをコピー"
+description = "視聴中の番組情報をテンプレートで整形してクリップボードにコピーします"
